@@ -79,7 +79,7 @@ public class MainActivity extends AppCompatActivity {
                             num = (int) (Math.random() * 39) + 1;
                             numt.setText(String.valueOf(num));
 
-                            handler.postDelayed(this, 1000);
+                            handler.postDelayed(this, 100);
                         }
                     };
                     handler.post(numberGeneratorRunnable);
