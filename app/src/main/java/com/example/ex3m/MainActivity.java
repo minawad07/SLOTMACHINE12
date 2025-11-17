@@ -8,12 +8,16 @@ import android.os.Handler;
 import android.os.Looper;
 import android.view.View;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 public class MainActivity extends AppCompatActivity {
     private int random1, random2, random3, random4, random5, random6;
+    private EditText name;
+
+    private String Name;
     private int  num, count, played;
     private TextView num1, num2, num3, num4, num5, num6, numt, countWin;
     private Button start,newGame,score;
@@ -37,6 +41,7 @@ public class MainActivity extends AppCompatActivity {
         num5 = findViewById(R.id.eID);
         num6 = findViewById(R.id.fID);
         numt = findViewById(R.id.numID);
+        name = findViewById(R.id.name);
         countWin = findViewById(R.id.countWinID);
         newGame = findViewById(R.id.newGameID);
         score = findViewById(R.id.ScoreID);
@@ -161,6 +166,8 @@ public class MainActivity extends AppCompatActivity {
         score.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                Name = name.getText().toString();
+                scoreAc.putExtra("NAME", Name);
                 startActivity(scoreAc);
             }
         });

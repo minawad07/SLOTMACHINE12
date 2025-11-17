@@ -17,12 +17,18 @@ import androidx.core.view.WindowInsetsCompat;
 public class ScoreActivity extends AppCompatActivity {
     private TextView scoreTextView,gamesplayedTextView;
     private Button back;
+
+    private TextView Name;
+    String name;
     @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         // This line is correct, but the file it points to is likely missing or named incorrectly.
         setContentView(R.layout.score_layout);
+        Name = findViewById(R.id.textView);
+        name = getIntent().getStringExtra("NAME");
+        Name.setText(name);
         scoreTextView = findViewById(R.id.totalCountID);
         gamesplayedTextView = findViewById(R.id.gamesPlayedID);
         back = findViewById(R.id.BackID);
